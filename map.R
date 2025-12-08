@@ -1016,7 +1016,8 @@ ui <- tagList(
                             radioButtons("explorer_geographic_level", "Geographic Level:",
                                          choices = list("Countries" = "countries", "Macroregions" = "macroregions"),
                                          selected = "countries"),
-                            create_select_input("explorer_variable", "Select variable:", c("Select a variable..." = "", allowed_variables)),                            create_select_input("explorer_year", "Select year:", sort(unique(data_countries$Year))),
+                            create_select_input("explorer_variable", "Select variable:", c("Select a variable..." = "", allowed_variables)),
+                            create_select_input("explorer_year", "Select year:", sort(unique(data_countries$Year))),
                             # Add coverage info display
                             htmlOutput("explorer_coverage_info"),
                             create_download_buttons(),
@@ -1118,11 +1119,25 @@ ui <- tagList(
                      href = "https://creativecommons.org/licenses/by-nc/4.0/",
                      target = "_blank",
                      "Creative Commons Attribution-NonCommercial (CC BY-NC) License."
-                   ), 
-                 )
+                   ),
+                   "."
+                 ),
+                 tags$hr(),
+                 tags$h4("How to cite this app"),
+                 tags$p(
+                   "Schiavetti, Claudia*, Soffici, Manuel*, Haensch, Anna-Carolina, Wollbold, Andreas, Ongono, Jean-Olivier, & Hörl, Felicitas (2024). ",
+                   tags$i("Annuarium Statisticum Ecclesiae World Map"), 
+                   " [Web application]. Available at: ",
+                   tags$a(
+                     href = "https://tinyurl.com/CatholicAnnuarium",
+                     target = "_blank",
+                     "https://tinyurl.com/CatholicAnnuarium"
+                   ),
+                   "."
+                 ),
+                 tags$p("* Equal contribution.")
                )
              )
-             
   )
 )
 
@@ -2369,3 +2384,4 @@ server <- function(input, output, session) {
 
 # ---- Launch the Shiny App ----
 shinyApp(ui, server)
+
